@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayush Kumar</title>
+  <meta name="description" content="Ayush Kumar, a computer science undergrad. Projects in Python and JavaScript: an exoplanet visualizer, a quantum simulator and a campus electricity billing app.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://ayushdev077.github.io/devport/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ayushdev077.github.io/devport/">
+  <meta property="og:title" content="Ayush Kumar">
+  <meta property="og:description" content="Computer science undergrad. An exoplanet visualizer, a quantum simulator and more.">
+  <meta property="og:image" content="https://ayushdev077.github.io/devport/assets/img/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M0 0h50l14 14v50H14L0 50z' fill='%23F3E600'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial' font-weight='900' font-size='28' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* Cover the page before first paint, only when the boot sequence is going to play. */
+    try { if (!sessionStorage.getItem("booted") && !matchMedia("(prefers-reduced-motion: reduce)").matches && !location.hash) document.documentElement.classList.add("booting"); } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+
+  <div class="boot" id="boot" aria-hidden="true">
+    <canvas></canvas>
+    <p class="boot__name">Ayush Kumar</p>
+    <p class="boot__skip">Click to skip</p>
+    <div class="boot__log"></div>
+    <p class="boot__count">0</p>
+  </div>
+
+  <!-- The sphere is drawn here: above section backgrounds, below the text. -->
+  <canvas id="orb" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="nav__mark" href="#top" aria-label="Ayush Kumar, back to top">AK</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="nav__clock"><span id="clock">--:--</span> IST</p>
+  </header>
+
+  <main>
+    <section class="hero" id="top" data-orb="flood">
+      <h1 class="name" aria-label="Ayush Kumar">
+        <span aria-hidden="true">AYUSH</span>
+        <span aria-hidden="true">KUMAR</span>
+      </h1>
+      <div class="hero__intro">
+        <p>Hi, I'm Ayush. I'm an 18-year-old CS undergrad who loves building software and exploring new tech and the world.</p>
+        <p class="btns"><a class="btn" href="#work">See my work</a> <a class="btn btn--line" href="#contact" data-ping>Ping me</a></p>
+      </div>
+      <figure class="hero__photo">
+        <div class="frame"><img src="assets/img/ayush.jpg" width="960" height="1200" fetchpriority="high" alt="Ayush in glasses with headphones around his neck, looking off to the side"></div>
+      </figure>
+    </section>
+
+    <section class="work" id="work">
+      <header class="head">
+        <h2>Work</h2>
+        <p>Three projects, each with a small part you can play with right here.</p>
+      </header>
+
+      <article class="proj">
+        <div class="proj__text">
+          <h3>Exoplanet visualizer</h3>
+          <p>When a planet crosses in front of its star, the star looks very slightly dimmer. This tool draws that dip for five known planets and lets you fit a model to it, by hand or with an auto-fit button.</p>
+          <p class="note">The live demo runs on simulated data. The Python backend in the repo is written to fetch real light curves from the Kepler, K2 and TESS missions.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All of it</dd></div>
+            <div><dt>Built with</dt><dd>Python, FastAPI, Lightkurve, JavaScript, D3</dd></div>
+          </dl>
+          <p class="btns"><a class="btn" href="https://ayushdev077.github.io/exoplanet-visualizer/">Open the live demo</a> <a class="btn btn--line" href="https://github.com/AYUSHDEV077/exoplanet-visualizer">See the code</a></p>
+        </div>
+        <div class="stage">
+          <div class="spot" data-orb="star"></div>
+          <div class="panel needs-js">
+            <svg class="curve" role="img" aria-label="Graph of the star's brightness. It dips by about 0.7 percent while the planet is in front."></svg>
+            <div class="row">
+              <label for="planet">Move the planet</label>
+              <button type="button" id="play">Pause</button>
+            </div>
+            <input type="range" id="planet" min="-100" max="100" value="-60">
+            <p class="read">Brightness <output id="flux" for="planet">100.00%</output>, for a planet the size of <span class="nowrap">HAT-P-7 b</span></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj proj--flip">
+        <div class="proj__text">
+          <h3>Quantum simulator</h3>
+          <p>A qubit can be pictured as an arrow inside a sphere, and each quantum gate as a turn of that arrow. Press a gate to see it move.</p>
+          <p>The full app adds a second qubit, so you can entangle the two and measure what happens.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All of it</dd></div>
+            <div><dt>Built with</dt><dd>Python, Qiskit, Streamlit, Plotly</dd></div>
+          </dl>
+          <p class="btns"><a class="btn" href="https://github.com/AYUSHDEV077/-single-qubit-quantum-state-on-the-Bloch-sphere">See the code</a></p>
+        </div>
+        <div class="stage stage--roomy">
+          <div class="spot" data-orb="qubit"></div>
+          <div class="panel needs-js">
+            <div class="gates" role="group" aria-label="Quantum gates">
+              <button type="button" data-gate="H">H</button>
+              <button type="button" data-gate="X">X</button>
+              <button type="button" data-gate="Y">Y</button>
+              <button type="button" data-gate="Z">Z</button>
+              <button type="button" data-gate="reset">Reset</button>
+            </div>
+            <p class="read" aria-live="polite">Chance of measuring 0: <output id="p0">100%</output>, of 1: <output id="p1">0%</output></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj__text">
+          <h3>EcoGrid</h3>
+          <p>Electricity billing for a campus. Log each room's meter reading once a month and it works out the bill, gives points to rooms that stay under 100 kWh, ranks everyone and prints the bills.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the code, in a team of three with Jidnya and Asmi</dd></div>
+            <div><dt>Built with</dt><dd>Python, Flask, SQLite, Chart.js</dd></div>
+          </dl>
+          <p class="btns"><a class="btn" href="https://github.com/jidnyah/student-electricity-budget-tracker">See the code</a></p>
+        </div>
+        <div class="stage stage--roomy">
+          <div class="spot" data-orb="meter"></div>
+          <div class="panel needs-js">
+            <div class="row"><label for="usage">This month's reading</label></div>
+            <input type="range" id="usage" min="0" max="200" value="72">
+            <p class="read"><output id="kwh" for="usage">72</output> kWh, bill <output id="bill" for="usage">₹576</output>, points <output id="points" for="usage">280</output></p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="tape" aria-hidden="true"></div>
+    <section class="more" aria-labelledby="more-title">
+      <h2 id="more-title">Also built</h2>
+      <ul>
+        <li>
+          <h3><a href="https://github.com/AYUSHDEV077/student-budget-tracker">Student budget tracker</a></h3>
+          <p>Log what you spend by category and check it against a monthly budget.</p>
+          <p>Python, Streamlit, SQLite</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/suyashksingh2008-pixel/LinXray">LinXray</a></h3>
+          <p>Checks links for phishing. A team project: I worked on the AI part, which sends a screenshot of the page to an AI model and writes up the risks.</p>
+          <p>Python, Gemini, OpenAI and Reka APIs</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about__text">
+        <h2>About</h2>
+        <p class="big">I study computer science and build things on the side. Most of what's here is Python, with JavaScript for the parts you can play with.</p>
+        <p>Away from the keyboard I'm usually holding a guitar, a snooker cue or a badminton racket.</p>
+      </div>
+      <div class="card-wrap">
+        <article class="card" aria-label="ID card">
+          <p class="card__top">Ayush Kumar <span aria-hidden="true"></span></p>
+          <img src="assets/img/card.jpg" width="640" height="640" loading="lazy" alt="Ayush reflected in a car's side mirror">
+          <dl>
+            <div><dt>Studies</dt><dd>Computer science</dd></div>
+            <div><dt>Based in</dt><dd>India</dd></div>
+            <div><dt>Builds with</dt><dd>Python, JavaScript, SQLite, Flask, FastAPI</dd></div>
+            <div><dt>Learning</dt><dd>C++ and AI</dd></div>
+          </dl>
+          <i class="card__sheen" aria-hidden="true"></i>
+        </article>
+      </div>
+      <div class="photos">
+        <figure><img src="assets/img/guitar.jpg" width="900" height="1100" loading="lazy" alt="Ayush playing an acoustic guitar on a sofa"><figcaption>Guitar</figcaption></figure>
+        <figure><img src="assets/img/snooker.jpg" width="640" height="800" loading="lazy" alt="Ayush leaning over a snooker table to line up a shot"><figcaption>Snooker</figcaption></figure>
+        <figure><img src="assets/img/badminton.jpg" width="360" height="450" loading="lazy" alt="Ayush mid-jump, hitting a smash on an outdoor badminton court"><figcaption>Badminton</figcaption></figure>
+      </div>
+    </section>
+
+    <div class="tape" aria-hidden="true"></div>
+    <section class="contact" id="contact">
+      <div class="contact__top">
+        <h2>Ping me.</h2>
+        <div>
+          <p class="needs-js">Type <kbd>ping</kbd> below and it will ask for your name, email and message.</p>
+          <p>Prefer email? <a href="mailto:l0stfr3qu3ncy@gmail.com">l0stfr3qu3ncy@gmail.com</a></p>
+          <p class="btns">
+            <a class="btn btn--line" href="https://github.com/AYUSHDEV077">GitHub</a>
+            <a class="btn btn--line" href="https://www.linkedin.com/in/ayush-kumar-436690423">LinkedIn</a>
+            <a class="btn btn--line" href="https://www.instagram.com/jai_singh.v7">Instagram</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="term needs-js" id="term">
+        <div class="term__bar"><i></i><i></i><i></i><p>guest@ayush: ~</p></div>
+        <div class="term__shell">
+          <div class="term__out" id="out" role="log" aria-label="Terminal output" tabindex="0"></div>
+          <form id="form" autocomplete="off">
+            <label for="cmd" id="prompt">guest@ayush:~$</label>
+            <input id="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" aria-describedby="hint">
+          </form>
+          <div class="term__chips" id="chips" role="group" aria-label="Commands"></div>
+          <p id="hint" class="sr">Type help for a list of commands.</p>
+        </div>
+        <div class="term__view">
+          <div class="tr" aria-hidden="true" data-terminal-rain data-tr-listen="parent" data-tr-colors="#F3E600,#F4F0DC" data-tr-background-color="transparent" data-tr-glyph-size="15" data-tr-density="0.45" data-tr-trail="14" data-tr-intensity="0.6" data-tr-glow="0.3" data-tr-slow-radius="140"></div>
+          <div class="spot" data-orb="term"></div>
+        </div>
+      </div>
+      <footer><span>© 2026 Ayush Kumar</span> <a href="#top">Back to top</a></footer>
+    </section>
+  </main>
+
+  <script src="rain.js" defer></script>
+  <script src="main.js" defer></script>
+  <script src="terminal.js" defer></script>
+  <script src="boot.js" defer></script>
+</body>
+</html>
